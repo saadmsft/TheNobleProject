@@ -1,17 +1,21 @@
-.dialog-content.dedication-dialog { width: min(580px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 28px 40px 36px; border-radius: 6px 24px 6px 6px; }
-.dedication-dialog[dir="rtl"] { border-radius: 24px 6px 6px 6px; }
-.dedication-language { width: max-content; margin: 0; margin-inline-end: 48px; }
+.dialog-content.dedication-dialog { position: fixed; width: min(600px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 32px 44px 40px; border-radius: 12px 28px 12px 12px; background-color: var(--cp-bg-elevated); background-image: radial-gradient(ellipse 85% 45% at 50% 0%, var(--cp-accent-soft), transparent 62%); }
+.dialog-content.dedication-dialog::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--cp-rule); border-radius: 6px 20px 6px 6px; pointer-events: none; }
+.dedication-dialog[dir="rtl"] { border-radius: 28px 12px 12px 12px; }
+.dedication-dialog[dir="rtl"]::before { border-radius: 20px 6px 6px 6px; }
+.dedication-language { position: relative; z-index: 1; width: max-content; margin: 0; margin-inline-end: 48px; }
 .dedication-language button { min-width: 44px; min-height: 44px; }
-.dedication-ornament { display: block; margin: 28px auto 24px; color: var(--cp-accent); }
-.dedication-title { margin: 0 0 24px; text-align: center; font-size: clamp(25px, 4vw, 32px); font-weight: 450; line-height: 1.4; color: var(--cp-text); }
+.dedication-ornament { display: block; margin: 26px auto 22px; color: var(--cp-accent); width: 46px; height: 46px; }
+.dedication-title { margin: 0 0 22px; text-align: center; font-size: clamp(26px, 4vw, 34px); font-weight: 450; letter-spacing: -.02em; line-height: 1.4; color: var(--cp-text); }
 .dedication-copy { text-align: center; }
-.dedication-first { font-size: 21px; line-height: 1.8; color: var(--cp-accent); }
-.dedication-parents { border-top: 1px solid var(--cp-rule); margin-top: 24px; padding-top: 24px; font-size: 16px; line-height: 1.95; color: var(--cp-text-soft); }
-.dedication-parents strong { color: var(--cp-text); font-weight: 600; }
-.dedication-enter { width: 100%; margin-top: 28px; }
+.dedication-first { font-size: 22px; line-height: 1.8; color: var(--cp-accent); font-weight: 450; }
+.dedication-divider { display: block; position: relative; width: 140px; height: 1px; margin: 24px auto; background: linear-gradient(90deg, transparent, var(--cp-rule), var(--cp-accent), var(--cp-rule), transparent); }
+.dedication-divider::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; background: var(--cp-bg-elevated); border: 1px solid var(--cp-accent); transform: translate(-50%, -50%) rotate(45deg); }
+.dedication-parents { margin-top: 0; padding-top: 0; font-size: 16px; line-height: 1.95; color: var(--cp-text-soft); }
+.dedication-parents strong { color: var(--cp-text); font-weight: 650; }
+.dedication-enter { width: 100%; margin-top: 30px; min-height: 50px; }
 .dedication-storage-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--cp-text-soft); max-width: 65ch; }
-.dedication-dialog[lang="ur"] .dedication-title { font-size: 27px; line-height: 2.2; font-weight: 400; }
-.dedication-dialog[lang="ur"] .dedication-first { font-size: 20px; line-height: 2.6; }
+.dedication-dialog[lang="ur"] .dedication-title { font-size: 28px; line-height: 2.2; font-weight: 400; letter-spacing: 0; }
+.dedication-dialog[lang="ur"] .dedication-first { font-size: 21px; line-height: 2.6; font-weight: 400; }
 .dedication-dialog[lang="ur"] .dedication-parents { font-size: 16px; line-height: 2.7; }
 .dedication-dialog[lang="ur"] .dedication-parents strong { font-weight: 400; }
 .dialog-content.dedication-dialog[data-state="open"] { animation: dedication-arrive 220ms var(--cp-ease); }
@@ -23,8 +27,9 @@
   .dialog-overlay:has(+ .dedication-dialog) { animation: none; }
 }
 @media(max-width:600px) {
-  .dialog-content.dedication-dialog { padding: 20px 24px 26px; }
+  .dialog-content.dedication-dialog { padding: 22px 24px 28px; }
+  .dialog-content.dedication-dialog::before { inset: 7px; }
   .dedication-title { font-size: 26px; }
   .dedication-first { font-size: 19px; }
-  .dedication-ornament { margin-block: 22px 20px; }
+  .dedication-ornament { margin-block: 20px 18px; }
 }

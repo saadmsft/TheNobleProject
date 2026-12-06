@@ -533,6 +533,37 @@ Registration is with GoDaddy using its existing DomainControl nameservers.
 The user elected to add the DNS records personally; the assistant configures
 the application and GitHub Pages, then checks DNS and HTTPS readiness.
 
+## Release 2.8: Father-first dedication, Illuminated Animated UI Overhaul & Complete SEO
+
+Explicitly requested and authorized by the user on 6 December 2026 ("go live"):
+
+- **Dedication order:** Present Father (**Abid Mahmood / عابد محمود**) first and
+  Mother (**Farkhanda Abid / فرخندہ عابد**) afterwards in both English and Urdu,
+  following the opening dedication to Allah and Prophet Muhammad (S.A.W.W.).
+- **Illuminated animated UI overhaul:** Elevate the visual craft and motion
+  choreography across the homepage welcome pavilion (staggered entrances,
+  ambient glow drift, pointer-responsive 3D rosette tilt and radial light with
+  strictly stationary calligraphy, gilt button sheen, scroll-triggered reveals),
+  Monthly Series & Thoughts & Topics (orbiting geometric watermark, luminous
+  NEW shimmer, pointer-responsive illuminated frontispiece, staggered archive
+  cards), cloth-bound 3D hardcover audiobooks with diagonal foil sheen, live
+  active-chapter equalizer feedback, framed Arabic narration plates, ceremonial
+  dedication dialog, and frosted sticky header — obeying `prefers-reduced-motion`
+  and persistent pause controls everywhere.
+- **Public visibility & complete SEO:** Add `robots.txt`, build-generated
+  bilingual `sitemap.xml` with `hreflang` links covering all collections,
+  audiobooks, Monthly Episodes 1–4, and Thoughts & Topics (Muraqabah),
+  deterministic illuminated geometric `og-image.png` (1200×630) and app icons
+  (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), `site.webmanifest`,
+  branded `404.html`, complete Open Graph / Twitter Card / canonical / `hreflang`
+  tags, private-view `noindex` handling, and dynamic JSON-LD structured data.
+  Canonical repository links updated to `saadmsft/TheNobleProject`; public GitHub
+  description and topics updated.
+- **Preservation:** All canonical hadith files, saved audio recordings (including
+  Monthly Episodes 1–4 and Thoughts & Topics 01 Muraqabah), manifests, and
+  offline standalone HTML invariants remain completely intact with zero Azure
+  generation spend.
+
 ## Release 2.7: Third and fourth monthly episodes
 
 The user explicitly approved generating and publishing Episodes 3 and 4 on

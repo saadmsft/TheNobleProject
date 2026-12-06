@@ -1,8 +1,8 @@
-.reading-page { padding-block: 48px 64px; display: grid; gap: 24px; }
+.reading-page { padding-block: 48px 64px; display: grid; gap: 24px; animation: page-settle 440ms var(--cp-ease) both; }
 .reading-page-heading { display: grid; gap: 16px; max-width: 80ch; }
 .reading-page-heading h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 450; }
 .reading-page-heading p, .reading-help { color: var(--cp-text-soft); }
-.reading-panel, .reading-tools { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--cp-border); border-radius: 4px; background: var(--cp-surface); color: var(--cp-text); min-width: 0; }
+.reading-panel, .reading-tools { display: grid; gap: 16px; padding: 26px; border: 1px solid var(--cp-rule); border-radius: 16px; background: var(--cp-surface); color: var(--cp-text); box-shadow: var(--cp-card-shadow); min-width: 0; }
 .reading-panel > .button { justify-self: start; }
 .reading-panel h2 { font-size: 22px; font-weight: 550; }
 .reading-tools h3 { font-size: 18px; }

@@ -13,7 +13,7 @@ import { publicAudioBase } from '../lib/audio.ts'
 import { getNarrationTopics, lifeMilestones } from '../lib/life.ts'
 import { LifeContext } from './LifeContext'
 
-export const repositoryUrl = 'https://github.com/saadmsft/AppearenceofNoble'
+export const repositoryUrl = 'https://github.com/saadmsft/TheNobleProject'
 const correctionUrl = `${repositoryUrl}/issues/new?template=source-correction.yml`
 
 export function EditorialNote({ language }: { language: Language }) {

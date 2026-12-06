@@ -29,10 +29,10 @@
 .chapter-next svg { flex-shrink: 0; }
 .chapter-reading-progress { font-size: 11px; color: var(--cp-text-soft); margin-top: 12px; }
 .topic-artwork { grid-column: 2; grid-row: 1 / 3; width: 100%; max-width: 410px; justify-self: center; }
-.topic-art-frame { position: relative; aspect-ratio: 1; background: var(--cp-folio); color: var(--cp-accent); border: 1px solid var(--cp-rule); border-radius: 50% 50% 3px 3px; padding: 16px; }
+.topic-art-frame { position: relative; aspect-ratio: 1; background: var(--cp-folio); color: var(--cp-accent); border: 1px solid var(--cp-rule); border-radius: 50% 50% 10px 10px; padding: 16px; box-shadow: var(--cp-card-shadow); }
 .topic-art-frame::before { content: ""; position: absolute; inset: 11px; border: 1px solid var(--cp-rule); border-radius: inherit; pointer-events: none; }
 .topic-art-frame svg { display: block; width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.2; overflow: visible; }
-.journey-chapter:nth-of-type(even) .topic-art-frame { background: var(--cp-hero-bg); color: var(--cp-hero-accent); border-color: var(--cp-hero-line); }
+.journey-chapter:nth-of-type(even) .topic-art-frame { background: linear-gradient(155deg, color-mix(in srgb, var(--cp-accent) 18%, var(--cp-hero-bg)), var(--cp-hero-bg-deep)); color: var(--cp-hero-accent); border-color: var(--cp-hero-line); }
 .journey-chapter:nth-of-type(even) .topic-art-frame::before { border-color: var(--cp-hero-line); }
 .motif-hairline { opacity: .3; stroke-width: .8; }
 .motif-fill { fill: currentColor; }

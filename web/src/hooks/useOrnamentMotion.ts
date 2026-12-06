@@ -16,6 +16,44 @@ export function useInkEntrance(target: RefObject<Element | null>, running: boole
   }, [target, running])
 }
 
+export function useScrollReveal(target: RefObject<HTMLElement | null>, enabled: boolean) {
+  useEffect(() => {
+    const root = target.current
+    if (!root) return
+    const items = [...root.querySelectorAll<HTMLElement>('[data-reveal]')]
+    if (!items.length) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!enabled || reduced || typeof IntersectionObserver === 'undefined') {
+      for (const item of items) item.dataset.revealState = 'visible'
+      return
+    }
+    const viewportHeight = window.innerHeight || 900
+    const pending: HTMLElement[] = []
+    for (const item of items) {
+      const rect = item.getBoundingClientRect()
+      if (rect.top < viewportHeight * 0.96) item.dataset.revealState = 'visible'
+      else {
+        item.dataset.revealState = 'pending'
+        pending.push(item)
+      }
+    }
+    if (!pending.length) return
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const element = entry.target as HTMLElement
+        element.dataset.revealState = 'visible'
+        observer.unobserve(element)
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' })
+    for (const item of pending) observer.observe(item)
+    return () => {
+      observer.disconnect()
+      for (const item of items) item.dataset.revealState = 'visible'
+    }
+  }, [target, enabled])
+}
+
 export function useOrnamentPointer(target: RefObject<HTMLElement | null>, enabled: boolean) {
   useEffect(() => {
     const element = target.current

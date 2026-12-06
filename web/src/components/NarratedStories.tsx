@@ -91,7 +91,8 @@ export function NarratedStories({ shelf, language, requestedTopic, listening, on
             <button type="button" className="book-chapter" data-entry={episode.id}
               aria-current={active?.id === episode.id ? 'step' : undefined} onClick={() => start(episode.id, false)}>
               <span>{number(index + 1, language)}</span><span>{episode.title[language]}</span>
-              <bdi>{audiobookTime(duration)}</bdi><Play size={14} aria-hidden="true" />
+              <bdi>{audiobookTime(duration)}</bdi>
+              {active?.id === episode.id && listening.playing ? <span className="audio-equalizer" aria-hidden="true"><i /><i /><i /></span> : <Play size={14} aria-hidden="true" />}
             </button>
           </li>)}
         </ol></section>

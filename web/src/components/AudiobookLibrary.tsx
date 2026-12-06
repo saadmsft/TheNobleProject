@@ -14,6 +14,7 @@ import '../audiobooks.css'
 export function AudiobookCover({ shelf, language }: { shelf: Shelf; language: Language }) {
   return <div className={`audiobook-cover cover-${shelf}`} aria-hidden="true">
     <span className="book-spine" />
+    <span className="book-cover-sheen" />
     <svg className="book-cover-art" viewBox="0 0 240 210" fill="none">
       {shelf === 'appearance' ? <>
         <circle cx="120" cy="100" r="68" /><circle cx="120" cy="100" r="55" />

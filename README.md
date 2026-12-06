@@ -52,8 +52,8 @@ historical voice reconstructions, or impersonation.**
   and small control feedback. Text, calligraphy, controls and geographic labels
   remain stationary; reduced-motion, pause and visibility gates remain intact.
 - A gentle English/Urdu **Dedication & gratitude** welcome, honoring Allah and
-  Prophet Muhammad (S.A.W.W.) first, followed by thanks to Farkhanda Abid and
-  Abid Mahmood for their continuing support. It appears once per browser-tab
+  Prophet Muhammad (S.A.W.W.) first, followed by thanks to Abid Mahmood and
+  Farkhanda Abid for their continuing support. It appears once per browser-tab
   session, leaves direct narration links uninterrupted, and can be reopened
   from the footer. It is personal dedication, not research or a hadith quote.
 - **Story Edition** is the primary collection entry: scroll-paced passages and
@@ -376,7 +376,7 @@ since the last checkpoint; uninterrupted background playback is platform-depende
 
 ## Correcting or extending the research
 
-Use the [source correction form](https://github.com/saadmsft/AppearenceofNoble/issues/new?template=source-correction.yml)
+Use the [source correction form](https://github.com/saadmsft/TheNobleProject/issues/new?template=source-correction.yml)
 with an entry link, the precise correction, and a primary reference. Urdu
 language corrections are welcome.
 

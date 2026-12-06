@@ -1,62 +1,225 @@
-.monthly-invitation { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding-block: 28px; border-block: 1px solid var(--cp-rule); }
-.monthly-invitation h2 { font-size: 26px; font-weight: 450; }
+.monthly-invitation {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  margin-top: 32px;
+  padding: 28px 32px;
+  border: 1px solid color-mix(in srgb, var(--cp-accent) 28%, var(--cp-rule));
+  border-radius: 16px;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--cp-accent) 7%, var(--cp-surface)), var(--cp-bg-elevated) 68%);
+  box-shadow: var(--cp-card-shadow);
+  overflow: clip;
+}
+.monthly-invitation-watermark {
+  position: absolute;
+  inset-inline-end: -22px;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  margin-top: -95px;
+  color: var(--cp-accent);
+  stroke: currentColor;
+  stroke-width: .7;
+  opacity: .12;
+  pointer-events: none;
+  z-index: -1;
+  animation: watermark-orbit 90s linear infinite;
+}
+.monthly-invitation-copy { min-width: 0; }
+.monthly-invitation h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
 .monthly-invitation p { max-width: 62ch; margin-top: 10px; color: var(--cp-text-soft); line-height: 1.9; }
+.monthly-invitation-featured {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-rule);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--cp-text);
+}
+.monthly-invitation-featured strong { color: var(--cp-accent); font-weight: 600; }
 .monthly-invitation > .button { flex-shrink: 0; }
-.monthly-new { display: inline-block; vertical-align: middle; margin-inline-start: 6px; padding: 2px 6px; border-radius: 4px; background: var(--cp-accent-soft); color: var(--cp-accent); font-size: 10px; font-weight: 600; line-height: 1.7; white-space: nowrap; }
+.monthly-new {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cp-accent);
+  color: var(--cp-accent-fg);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.7;
+  white-space: nowrap;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--cp-accent) 40%, transparent);
+  animation: badge-pulse 3.6s ease-in-out infinite;
+}
+.monthly-new::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: badge-shimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
 .monthly-heading > .monthly-new { margin: 12px 0 0; }
 .monthly-archive > .button { margin-top: 24px; }
-.monthly-series { padding-block: 48px 64px; }
-.monthly-heading h1, .monthly-series > h1 { font-size: clamp(36px, 4vw, 58px); font-weight: 400; line-height: 1.3; text-wrap: balance; }
-.monthly-heading > p { max-width: 65ch; margin-top: 18px; line-height: 1.9; color: var(--cp-text-soft); }
-.monthly-opening { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: 40px; }
-.monthly-frontispiece { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 360px; padding: 40px 28px; color: var(--cp-hero-text); background: var(--cp-hero-bg); border: 1px solid var(--cp-hero-line); border-radius: 4px; text-align: center; }
-.monthly-frontispiece::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--cp-hero-line); pointer-events: none; }
-.monthly-frontispiece .ink-seal { width: 120px; height: 120px; color: var(--cp-hero-accent); }
+.monthly-series { padding-block: 44px 72px; animation: page-settle 460ms var(--cp-ease) both; }
+.monthly-heading h1, .monthly-series > h1 { font-size: clamp(36px, 4vw, 58px); font-weight: 450; letter-spacing: -.035em; line-height: 1.25; text-wrap: balance; }
+.monthly-heading > p { max-width: 65ch; margin-top: 16px; line-height: 1.9; color: var(--cp-text-soft); }
+.monthly-opening {
+  display: grid;
+  grid-template-columns: minmax(240px, .82fr) minmax(0, 1.18fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  margin-top: 36px;
+  padding: clamp(24px, 3vw, 38px);
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-rule);
+  border-radius: 18px;
+  box-shadow: var(--cp-card-shadow);
+  animation: folio-rise 580ms var(--cp-ease) 80ms both;
+}
+.monthly-frontispiece {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 360px;
+  padding: 40px 28px;
+  color: var(--cp-hero-text);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--cp-accent) 22%, var(--cp-hero-bg)), var(--cp-hero-bg) 56%, var(--cp-hero-bg-deep));
+  border: 1px solid var(--cp-hero-line);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(20, 12, 16, 0.24);
+  overflow: clip;
+}
+.monthly-frontispiece::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--cp-hero-line); border-radius: 8px; pointer-events: none; }
+.monthly-frontispiece::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 220px at 50% 42%, var(--cp-hero-glow), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  animation: pavilion-glow 12s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.monthly-frontispiece[data-running="true"]::after { animation-play-state: running; }
+.frontispiece-depth-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 220px at calc(50% + var(--ornament-x, 0) * 28%) calc(50% + var(--ornament-y, 0) * 28%), color-mix(in srgb, var(--cp-hero-accent) 22%, transparent), transparent 65%);
+  transition: opacity 240ms var(--cp-ease);
+}
+.monthly-frontispiece[data-pointer-active="true"] .frontispiece-depth-light { opacity: 1; }
+.monthly-frontispiece:not([data-running="true"]) .frontispiece-depth-light { display: none; }
+.monthly-frontispiece .ink-seal { width: 118px; height: 118px; color: var(--cp-hero-accent); }
 .monthly-frontispiece > [lang="ar"] { font-family: var(--cp-font-arabic); font-size: clamp(28px, 3vw, 40px); line-height: 1.8; }
 .monthly-frontispiece > span:last-child { font-size: 14px; color: var(--cp-hero-muted); }
-.monthly-opening-copy h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 400; line-height: 1.5; }
-.monthly-opening-copy > p, .monthly-episode-layout p { margin-top: 18px; line-height: 1.9; max-width: 70ch; }
-.monthly-opening-copy .monthly-status { display: inline-block; font-size: 13px; padding: 6px 12px; background: var(--cp-accent-soft); color: var(--cp-accent); border-radius: 4px; }
+.monthly-opening-copy h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 450; letter-spacing: -.025em; line-height: 1.45; }
+.monthly-opening-copy > p, .monthly-episode-layout p { margin-top: 16px; line-height: 1.9; max-width: 70ch; }
+.monthly-opening-copy .monthly-status { display: inline-block; font-size: 12px; font-weight: 600; padding: 6px 14px; background: var(--cp-accent-soft); color: var(--cp-accent); border: 1px solid var(--cp-rule); border-radius: 999px; }
 .monthly-review { color: var(--cp-text-soft); font-size: 13px; }
 .monthly-motion { margin-top: 24px; min-height: 44px; }
-.monthly-archive { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--cp-rule); }
-.monthly-archive h2, .monthly-episode-layout h2 { font-size: 26px; font-weight: 450; line-height: 1.6; }
-.monthly-empty { margin-top: 28px; padding-block: 12px; }
+.monthly-archive { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--cp-rule); }
+.monthly-archive h2, .monthly-episode-layout h2 { font-size: 26px; font-weight: 500; letter-spacing: -.02em; line-height: 1.5; }
+.monthly-empty { margin-top: 24px; padding: 28px; background: var(--cp-surface); border: 1px solid var(--cp-rule); border-radius: 14px; }
 .monthly-empty > svg { color: var(--cp-accent); margin-bottom: 14px; }
-.monthly-empty h3 { font-size: 20px; font-weight: 450; }
+.monthly-empty h3 { font-size: 20px; font-weight: 500; }
 .monthly-empty p { margin-top: 10px; color: var(--cp-text-soft); line-height: 1.9; }
 .monthly-empty .button, .monthly-series > .button { margin-top: 22px; }
-.monthly-archive ol { list-style: none; padding: 0; margin-top: 24px; }
-.monthly-archive li { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 28px; border-bottom: 1px solid var(--cp-rule); }
-.monthly-archive h3 { font-size: 24px; margin-block: 10px; }
-.monthly-archive li p { max-width: 65ch; margin-bottom: 14px; }
-.monthly-archive time, .monthly-archive li span { font-size: 13px; color: var(--cp-text-soft); }
-.monthly-episode .monthly-heading { margin-top: 24px; }
-.monthly-episode-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; margin-top: 32px; }
+.monthly-archive ol { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 18px; }
+.monthly-archive li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 28px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-rule);
+  border-radius: 14px;
+  box-shadow: var(--cp-card-shadow);
+  transition: transform 220ms var(--cp-ease), box-shadow 220ms var(--cp-ease), border-color 220ms var(--cp-ease);
+  animation: folio-rise 560ms var(--cp-ease) both;
+}
+.monthly-archive li:nth-child(2) { animation-delay: 80ms; }
+.monthly-archive li:nth-child(3) { animation-delay: 160ms; }
+.monthly-archive li:nth-child(4) { animation-delay: 240ms; }
+@keyframes watermark-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes badge-shimmer {
+  0%, 72%, 100% { transform: translateX(-120%); }
+  88% { transform: translateX(120%); }
+}
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cp-accent) 34%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--cp-accent) 0%, transparent); }
+}
+.monthly-archive li:hover { transform: translateY(-2px); box-shadow: var(--cp-card-shadow-hover); border-color: color-mix(in srgb, var(--cp-accent) 50%, var(--cp-rule)); }
+.monthly-archive h3 { font-size: 24px; font-weight: 500; margin-block: 10px; }
+.monthly-archive li p { max-width: 65ch; margin-bottom: 14px; color: var(--cp-text-soft); line-height: 1.85; }
+.monthly-archive time { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--cp-folio); border: 1px solid var(--cp-rule); font-size: 11px; font-weight: 500; color: var(--cp-text-soft); }
+.monthly-archive li > div > span { font-size: 12px; color: var(--cp-accent); font-weight: 500; }
+.monthly-episode .monthly-heading {
+  margin-top: 20px;
+  padding: 32px 34px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-rule);
+  border-radius: 18px;
+  box-shadow: var(--cp-card-shadow);
+}
+.monthly-episode-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 36px; margin-top: 32px; align-items: start; }
 .monthly-play { margin-top: 24px; }
 .monthly-player { margin-top: 24px; }
-.monthly-transcripts { margin-top: 32px; }
-.monthly-transcripts details { padding-block: 18px; border-bottom: 1px solid var(--cp-rule); }
-.monthly-transcripts summary { cursor: pointer; line-height: 1.9; }
-.monthly-transcripts p { white-space: pre-line; }
+.monthly-transcripts { margin-top: 36px; }
+.monthly-transcripts details { padding: 16px 20px; margin-top: 10px; background: var(--cp-surface); border: 1px solid var(--cp-rule); border-radius: 12px; }
+.monthly-transcripts summary { cursor: pointer; font-weight: 500; line-height: 1.9; color: var(--cp-text); }
+.monthly-transcripts details[open] summary { color: var(--cp-accent); }
+.monthly-transcripts p { white-space: pre-line; margin-top: 14px; }
 .monthly-transcripts ul { margin-top: 12px; }
 .monthly-series a { color: var(--cp-accent); text-underline-offset: 4px; }
-.monthly-sources { padding-inline-start: 28px; border-inline-start: 1px solid var(--cp-rule); }
-.monthly-sources section { margin-top: 24px; }
-.monthly-sources h3 { font-weight: 500; line-height: 1.8; }
-.monthly-sources p { color: var(--cp-text-soft); }
-[lang="ur"] :is(.monthly-heading h1, .monthly-series h2, .monthly-series h3, .monthly-invitation h2) { font-family: var(--cp-font-arabic); line-height: 1.9; }
+.monthly-sources { padding: 28px; background: var(--cp-surface); border: 1px solid var(--cp-rule); border-radius: 16px; box-shadow: var(--cp-card-shadow); }
+.monthly-sources section { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--cp-rule); }
+.monthly-sources section:first-of-type { border-top: 0; padding-top: 0; }
+.monthly-sources h3 { font-weight: 600; line-height: 1.8; }
+.monthly-sources p { color: var(--cp-text-soft); font-size: 13px; }
+[lang="ur"] :is(.monthly-heading h1, .monthly-series h2, .monthly-series h3, .monthly-invitation h2) { font-family: var(--cp-font-arabic); line-height: 1.9; font-weight: 400; letter-spacing: 0; }
 [lang="ur"] :is(.monthly-series p, .monthly-invitation p, .monthly-series summary, .monthly-series time) { line-height: 2.5; }
+[lang="ur"] .monthly-invitation-featured { line-height: 2.2; }
 @media(max-width:880px) {
-  .monthly-invitation { align-items: flex-start; flex-direction: column; }
+  .monthly-invitation { align-items: flex-start; flex-direction: column; padding: 24px; }
   .monthly-episode-layout { grid-template-columns: 1fr; }
-  .monthly-sources { padding-inline-start: 0; padding-top: 24px; border-inline-start: 0; border-top: 1px solid var(--cp-rule); }
+  .monthly-sources { padding: 24px; }
 }
 @media(max-width:600px) {
-  .monthly-series { padding-block: 32px; }
-  .monthly-opening { grid-template-columns: 1fr; gap: 28px; }
-  .monthly-frontispiece { min-height: 260px; padding-block: 28px; gap: 12px; }
+  .monthly-series { padding-block: 28px 48px; }
+  .monthly-invitation { padding: 20px; }
+  .monthly-opening { grid-template-columns: 1fr; gap: 24px; padding: 18px; }
+  .monthly-frontispiece { min-height: 240px; padding-block: 26px; gap: 12px; }
   .monthly-frontispiece .ink-seal { width: 80px; height: 80px; }
-  .monthly-archive { margin-top: 36px; }
-  .monthly-archive li { align-items: flex-start; flex-direction: column; }
+  .monthly-archive { margin-top: 32px; }
+  .monthly-archive li { align-items: flex-start; flex-direction: column; padding: 20px; }
+  .monthly-episode .monthly-heading { padding: 22px 20px; }
+  .monthly-sources { padding: 20px; }
 }

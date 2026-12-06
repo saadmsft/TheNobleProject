@@ -48,6 +48,7 @@ html = html.replace(/<script\b[^>]*src="([^"]+)"[^>]*><\/script>/g, (_tag, refer
 
 html = html.replace(/(<link\b[^>]*rel="icon"[^>]*href=")([^"]+)(")/g,
   (_match, before, reference, after) => `${before}${dataUrl(assetPath(reference))}${after}`)
+html = html.replace(/<link\b[^>]*rel="(?:manifest|apple-touch-icon)"[^>]*>\s*/g, '')
 
 if (/<script\b[^>]*src=|<link\b[^>]*rel="(?:stylesheet|modulepreload)"/.test(html)) {
   throw new Error('Standalone output still contains external script or style resources')

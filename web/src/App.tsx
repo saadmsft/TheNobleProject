@@ -22,8 +22,9 @@ import { AudiobookLibrary } from './components/AudiobookLibrary'
 import { MonthlySeries } from './components/MonthlySeries'
 import { MonthlyNewBadge } from './components/MonthlyNewBadge'
 import { topicsSeries } from './lib/series.ts'
-import { monthlyChapters } from './lib/monthly-series.ts'
-import { topicsChapters } from './lib/topics-series.ts'
+import { monthlyChapters, monthlyEpisodes } from './lib/monthly-series.ts'
+import { topicsChapters, topicsEpisodes } from './lib/topics-series.ts'
+import { applySeoMetadata, buildSeoMetadata } from './lib/seo.ts'
 import { isMonthlyChapter } from './lib/story-audio.ts'
 import { getStoryEpisode, storyEpisodes, storiesByShelf } from './lib/stories.ts'
 import { useListening } from './hooks/useListening'
@@ -94,6 +95,13 @@ function App() {
   const results = filterNarrations(scopedRows, route, isSavedView ? savedIds : undefined)
   const topicResults = filterNarrations(scopedRows, { ...route, topic: 'all' }, isSavedView ? savedIds : undefined)
   const selected = narrations.find((row) => row.id === route.entry)
+  const activeSeriesEpisode = route.episode
+    ? (route.view === 'monthly'
+      ? monthlyEpisodes.find((item) => item.id === route.episode)
+      : route.view === 'topics'
+        ? topicsEpisodes.find((item) => item.id === route.episode)
+        : undefined)
+    : undefined
   const selectedId = selected?.id
   const readIds = useMemo(() => new Set(Object.entries(reading.data.entries).filter(([, value]) => value.read === true).map(([id]) => id)), [reading.data.entries])
   const lastOpened = narrations.find((row) => row.id === reading.data.lastOpened?.id)
@@ -197,8 +205,8 @@ function App() {
     document.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr'
     document.documentElement.dataset.theme = theme
     document.documentElement.dataset.motion = preferences.motion
-    document.title = `${translate(language, 'name')} | ${route.view === 'journey' || route.view === 'story' || route.view === 'listen' ? shelfLabels[journeyShelf][language] : translate(language, route.view === 'monthly' ? 'monthly' : route.view === 'topics' ? 'topics' : route.view === 'audiobooks' ? 'audiobooks' : route.view === 'saved' ? 'saved' : route.view === 'reading' ? 'reading' : route.view === 'guide' ? 'guide' : route.view === 'sources' ? 'sources' : 'strapline')}`
-  }, [language, theme, route.view, journeyShelf, preferences.motion])
+    applySeoMetadata(buildSeoMetadata(route, language, selected, activeSeriesEpisode))
+  }, [language, theme, route, selected, activeSeriesEpisode, preferences.motion])
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {

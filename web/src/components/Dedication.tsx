@@ -31,8 +31,9 @@ export function Dedication({ open, language, storageIssue, onClose, onLanguage, 
       <DialogDescription asChild>
         <div className="dedication-copy">
           <p className="dedication-first">{t.dedication}</p>
-          <p className="dedication-parents">{t.beforeMother}{' '}<strong>{t.mother}</strong>{language === 'en' ? ', ' : ' '}
-            {t.beforeFather}{' '}<strong>{t.father}</strong>{language === 'en' ? ', ' : ' '}{t.gratitude}</p>
+          <span className="dedication-divider" aria-hidden="true" />
+          <p className="dedication-parents">{t.beforeFather}{' '}<strong>{t.father}</strong>{language === 'en' ? ', ' : ' '}
+            {t.beforeMother}{' '}<strong>{t.mother}</strong>{language === 'en' ? ', ' : ' '}{t.gratitude}</p>
         </div>
       </DialogDescription>
       <Button className="dedication-enter" ref={enter} onClick={onClose}>{t.enter}</Button>

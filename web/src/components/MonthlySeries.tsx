@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Pause, Play, RotateCcw, RotateCw } from 'lucide-react'
 import { useAmbientMotion } from '../hooks/useAmbientMotion'
+import { useOrnamentPointer } from '../hooks/useOrnamentMotion'
 import type { MonthlyEpisode } from '../lib/monthly-series.ts'
 import { monthlySeries } from '../lib/series.ts'
 import type { SeriesConfig } from '../lib/series.ts'
@@ -17,8 +18,25 @@ import '../monthly-series.css'
 
 export function MonthlySeriesInvitation({ language, onOpen, series = monthlySeries }: { language: Language; onOpen: () => void; series?: SeriesConfig }) {
   const t = series.labels[language]
-  return <section className="monthly-invitation">
-    <div><h2>{t.title}</h2><p>{t.intro}</p></div>
+  const latest = series.episodes[0]
+  const latestBook = latest ? series.book(latest, language) : null
+  return <section className="monthly-invitation" data-reveal="">
+    <svg className="monthly-invitation-watermark" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <circle cx="90" cy="90" r="78" />
+      <circle cx="90" cy="90" r="62" strokeDasharray="2 6" />
+      <path d="M90 14 166 90 90 166 14 90ZM36 36H144V144H36Z" />
+    </svg>
+    <div className="monthly-invitation-copy">
+      <h2>{t.title}{series.dated && <MonthlyNewBadge language={language} />}</h2>
+      <p>{t.intro}</p>
+      {latest && latestBook && <p className="monthly-invitation-featured">
+        <strong>{latest.title[language]}</strong>
+        <span aria-hidden="true">·</span>
+        <span>{latest.editionLabels?.[language][language]}</span>
+        <span aria-hidden="true">·</span>
+        <bdi>{audiobookTime(latestBook.duration)}</bdi>
+      </p>}
+    </div>
     <Button variant="outline" onClick={onOpen}>{t.invitation}<ArrowRight size={16} className="directional" aria-hidden="true" /></Button>
   </section>
 }
@@ -30,6 +48,7 @@ export function MonthlySeries({ language, episodeId, listening, paused, readerOp
 }) {
   const art = useRef<HTMLDivElement>(null)
   const motion = useAmbientMotion(art, !paused && !readerOpen)
+  useOrnamentPointer(art, motion.running)
   const t = series.labels[language]
   const episodes = series.episodes
   const episode = episodes.find((item) => item.id === episodeId)
@@ -42,6 +61,7 @@ export function MonthlySeries({ language, episodeId, listening, paused, readerOp
     <header className="monthly-heading"><h1>{t.title}</h1><p>{t.intro}</p></header>
     <div className="monthly-opening">
       <div className="monthly-frontispiece" ref={art} data-running={motion.running} aria-hidden="true">
+        <div className="frontispiece-depth-light" />
         <InkSeal paused={!motion.running} />
         <span lang="ar" dir="rtl">{t.arabic}</span>
         <span>{t.name}</span>
@@ -129,7 +149,8 @@ export function MonthlyEpisodePage({ episode, language, listening, onBack, serie
         </section>}
         <section className="book-chapters"><h2>{a.chapterList}</h2><ol>{parts.map((part, index) =>
           <li key={`${part.entryId}:${index}`}><button type="button" className="book-chapter" data-section={index} aria-current={activePart === index ? 'step' : undefined} onClick={() => start(part.entryId, false, part.startSeconds)}>
-            <span>{number(index + 1, language)}</span><span lang={audioLanguage} dir={audioLanguage === 'ur' ? 'rtl' : 'ltr'}>{part.title}</span><bdi>{audiobookTime(part.duration)}</bdi><Play size={14} aria-hidden="true" />
+            <span>{number(index + 1, language)}</span><span lang={audioLanguage} dir={audioLanguage === 'ur' ? 'rtl' : 'ltr'}>{part.title}</span><bdi>{audiobookTime(part.duration)}</bdi>
+            {activePart === index && listening.playing ? <span className="audio-equalizer" aria-hidden="true"><i /><i /><i /></span> : <Play size={14} aria-hidden="true" />}
           </button></li>)}</ol></section>
         <section className="monthly-transcripts"><h2>{t.transcript}</h2>{parts.map((part, index) =>
           <details key={`${part.entryId}:${index}`}><summary lang={audioLanguage} dir={audioLanguage === 'ur' ? 'rtl' : 'ltr'}>{part.title}</summary><p lang={audioLanguage} dir={audioLanguage === 'ur' ? 'rtl' : 'ltr'}>{part.text}</p>

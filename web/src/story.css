@@ -8,8 +8,8 @@
 .story-prologue-mark span { font-family: var(--cp-font-arabic); font-size: 32px; }
 .story-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 96px; padding-top: 48px; align-items: stretch; }
 .story-visual-column { min-width: 0; }
-.story-stage { position: sticky; top: var(--story-top); min-width: 0; color: var(--cp-hero-text); background: var(--cp-hero-bg); padding: 20px 24px 18px; border: 1px solid var(--cp-hero-line); border-radius: 3px; overflow: clip; isolation: isolate; }
-.story-stage::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--cp-hero-line); pointer-events: none; z-index: -1; }
+.story-stage { position: sticky; top: var(--story-top); min-width: 0; color: var(--cp-hero-text); background: linear-gradient(155deg, color-mix(in srgb, var(--cp-accent) 18%, var(--cp-hero-bg)), var(--cp-hero-bg) 56%, var(--cp-hero-bg-deep)); padding: 22px 24px 20px; border: 1px solid var(--cp-hero-line); border-radius: 16px; box-shadow: 0 20px 50px rgba(20, 12, 16, 0.22); overflow: clip; isolation: isolate; }
+.story-stage::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--cp-hero-line); border-radius: 10px; pointer-events: none; z-index: -1; }
 .story-stage :focus-visible { outline-color: var(--cp-hero-accent); }
 .story-stage-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .story-stage-toolbar select { min-width: 0; max-width: 100%; flex: 1; min-height: 44px; background: var(--cp-hero-bg); color: var(--cp-hero-text); border: 0; border-bottom: 1px solid var(--cp-hero-line); padding: 8px 28px 8px 0; padding-inline: 0 28px; font-size: 14px; }

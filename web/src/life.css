@@ -1,8 +1,8 @@
-.life-timeline { display: flex; overflow-x: auto; overscroll-behavior-x: contain; padding-block: 20px; margin-block: 8px 0; scrollbar-color: var(--cp-border-strong) var(--cp-bg); }
-.life-timeline button { display: flex; align-items: flex-start; gap: 12px; flex: 0 0 190px; padding: 16px 20px; text-align: start; border-block: 1px solid var(--cp-rule); border-inline-end: 1px solid var(--cp-rule); color: var(--cp-text-soft); }
+.life-timeline { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; padding-block: 18px; margin-block: 8px 0; scrollbar-color: var(--cp-border-strong) var(--cp-bg); }
+.life-timeline button { display: flex; align-items: flex-start; gap: 12px; flex: 0 0 198px; padding: 16px 18px; text-align: start; background: var(--cp-surface); border: 1px solid var(--cp-rule); border-radius: 12px; color: var(--cp-text-soft); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); transition: background 180ms, border-color 180ms, color 180ms, box-shadow 180ms; }
 .life-timeline button:first-child { border-inline-start: 1px solid var(--cp-rule); }
-.life-timeline button:hover { background: var(--cp-accent-soft); color: var(--cp-accent); }
-.life-timeline button[aria-current="step"] { background: var(--cp-accent); border-color: var(--cp-accent); color: var(--cp-accent-fg); }
+.life-timeline button:hover { background: var(--cp-accent-soft); color: var(--cp-accent); border-color: color-mix(in srgb, var(--cp-accent) 45%, var(--cp-rule)); }
+.life-timeline button[aria-current="step"] { background: var(--cp-accent); border-color: var(--cp-accent); color: var(--cp-accent-fg); box-shadow: var(--cp-btn-shadow); }
 .life-timeline-number { font-size: 12px; padding-top: 4px; font-variant-numeric: tabular-nums; }
 .life-timeline strong { display: block; font-size: 13px; font-weight: 500; line-height: 1.6; }
 .life-timeline small { display: block; margin-top: 8px; font-size: 11px; line-height: 1.7; }

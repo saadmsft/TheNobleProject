@@ -3,11 +3,15 @@ import { test } from 'node:test'
 import { dedicationLabels, dedicationSessionKey, dismissDedication, loadDedication } from '../src/lib/dedication.ts'
 import type { DedicationStorage } from '../src/lib/dedication.ts'
 
-test('the dedication preserves the approved names and continuing support', () => {
-  assert.equal(dedicationLabels.en.mother, 'Farkhanda Abid')
+test('the dedication preserves the approved names in father-then-mother order and continuing support', () => {
   assert.equal(dedicationLabels.en.father, 'Abid Mahmood')
-  assert.equal(dedicationLabels.ur.mother, 'فرخندہ عابد')
+  assert.equal(dedicationLabels.en.mother, 'Farkhanda Abid')
   assert.equal(dedicationLabels.ur.father, 'عابد محمود')
+  assert.equal(dedicationLabels.ur.mother, 'فرخندہ عابد')
+  assert.match(dedicationLabels.en.beforeFather, /^With heartfelt gratitude to my father/)
+  assert.match(dedicationLabels.en.beforeMother, /^and my mother/)
+  assert.match(dedicationLabels.ur.beforeFather, /^اپنے والد/)
+  assert.match(dedicationLabels.ur.beforeMother, /^اور والدہ/)
   assert.match(dedicationLabels.en.dedication, /Allah.*Prophet Muhammad \(S\.A\.W\.W\.\)/)
   assert.match(dedicationLabels.en.gratitude, /continue to support me/)
 })

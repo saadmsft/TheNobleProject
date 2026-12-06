@@ -157,7 +157,10 @@ export function ListeningControls({ listening, language, onOpenSource, allowFoll
     {listening.queue && <>
       <div className="listening-heading">
         <div className="listening-source">
-          <p className="listening-chapter">{listening.queue.title[language]} · {listening.position + 1} {t.of} {listening.items.length}</p>
+          <p className="listening-chapter">
+            {listening.playing && <span className="audio-equalizer" aria-hidden="true"><i /><i /><i /></span>}
+            {listening.queue.title[language]} · {listening.position + 1} {t.of} {listening.items.length}
+          </p>
           {row && (onOpenSource
             ? <button type="button" className="listening-source-button" aria-label={`${story ? t.storySource : t.source}: ${row.title[language]}`}
               onClick={() => onOpenSource(row.id)}>{row.title[language]}</button>
