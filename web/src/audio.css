@@ -141,16 +141,16 @@
     inset-inline: 8px;
     width: calc(100% - 16px);
     bottom: max(8px, env(safe-area-inset-bottom));
-    padding: 8px 10px;
-    gap: 4px;
-    max-height: 44dvh;
+    padding: 8px 12px;
+    gap: 6px;
+    max-height: 36dvh;
     border-radius: 14px;
   }
-  .listening-controls { gap: 4px; }
+  .listening-controls { gap: 6px; }
   .listening-chapter, .listening-controls .audio-notice { line-height: 1.35; }
   .listening-transport button { font-size: 0.8125rem; padding-inline: 6px; }
-  .listening-options { flex-wrap: nowrap; gap: 6px; align-items: end; }
-  .listening-options .audio-language { flex: 1; min-width: 0; }
-  .listening-options .audio-language select { width: 100%; padding-inline: 8px; }
-  .listening-options .audio-rate select { padding-inline: 8px; }
+  .listening-options { gap: 6px 12px; }
+  .listening-options .audio-language { flex: 1 1 160px; min-width: 0; }
+  .listening-options .audio-language select { width: 100%; }
+  .listening-options .audio-rate select { min-width: 64px; }
 }
