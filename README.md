@@ -18,6 +18,10 @@ historical voice reconstructions, or impersonation.**
   Episode 2, **Birth, Family and Early Childhood**, is published complete in both
   languages — English 7:41 and Urdu 8:56, eight sections each, with the same
   supported facts and no omitted section.
+  Episode 3, **Growing Up: Work, Responsibility and Trust**, is published
+  complete in both languages — English 15:15 and Urdu 14:03, ten sections each.
+  Episode 4, **Khadijah and the Household Before Revelation**, is published
+  complete in both languages — English 14:11 and Urdu 15:50, ten sections each.
   Existing saved recordings are preserved byte-for-byte. Language-specific
   chapter markers, transcripts, source notes and long listening resume use the
   shared player. A **NEW / نیا** badge marks the latest release for 30 days from

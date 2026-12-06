@@ -166,30 +166,68 @@ test('published long recordings retain listening positions beyond ten minutes wi
 })
 
 test('the second episode publishes complete parallel editions without disturbing the first release', () => {
-  const [latest, first] = monthlyCatalog.episodes
-  assert.equal(latest.id, 'monthly-life-002')
-  assert.equal(first.id, 'monthly-life-001')
-  assert.equal(newMonthlyEpisodeId(monthlyCatalog.episodes, Date.parse('2026-09-21T00:00:00Z')), 'monthly-life-002')
+  const second = monthlyCatalog.episodes.find((item) => item.id === 'monthly-life-002')!
+  const first = monthlyCatalog.episodes.find((item) => item.id === 'monthly-life-001')!
+  assert.ok(second && first)
+  assert.equal(newMonthlyEpisodeId([second, first], Date.parse('2026-09-21T00:00:00Z')), 'monthly-life-002')
   assert.equal(monthlyCatalog.tracks.get('story-monthly-life-001-recording:en')!.sha256,
     '32d3a0244c600c8b45fdc5439093acef6906b20ba048c2acd5a835e1efbeb6bd')
   assert.equal(monthlyCatalog.tracks.get('story-monthly-life-001-recording:ur')!.sha256,
     'dae4328ab0c068add013d9dff823473a07146b45de278ec5728e1afedcf15a08')
-  const chapter = latest.chapters[0]
+  const chapter = second.chapters[0]
   assert.equal(chapter.sections!.en.length, chapter.sections!.ur.length, 'both editions narrate the same sections')
-  assert.equal(latest.editionLabels!.en.en, 'English · full edition')
-  assert.equal(latest.editionLabels!.ur.en, 'Urdu · full edition')
+  assert.equal(second.editionLabels!.en.en, 'English · full edition')
+  assert.equal(second.editionLabels!.ur.en, 'Urdu · full edition')
   for (const language of ['en', 'ur'] as const) {
     const track = monthlyCatalog.tracks.get(`${chapter.id}:${language}`)!
     assert.ok(track.durationSeconds > 0 && track.durationSeconds < 900)
     assert.ok(chapter.sections![language].every((section) => section.startSeconds < track.durationSeconds))
   }
-  const framing = latest.sources.filter((source) => new URL(source.url).origin === 'https://www.britannica.com')
+  const framing = second.sources.filter((source) => new URL(source.url).origin === 'https://www.britannica.com')
   assert.equal(framing.length, 1, 'reference framing is cited explicitly and separately')
   assert.ok(framing[0].reference.includes('not a graded hadith'))
-  assert.ok(latest.sources.filter((source) => source.id !== framing[0].id)
+  assert.ok(second.sources.filter((source) => source.id !== framing[0].id)
     .every((source) => ['https://sunnah.com', 'https://quran.com'].includes(new URL(source.url).origin)))
   const { series, audio } = monthlyFixture()
   const lookalike = structuredClone(series)
   lookalike.episodes[0].sources[0].url = 'https://www.britannica.com.evil.invalid/'
   assert.throws(() => createMonthlyCatalog(lookalike, audio))
+})
+
+test('episodes 3 and 4 publish complete parallel editions with deterministic same-day ordering and untouched prior releases', () => {
+  assert.deepEqual(monthlyCatalog.episodes.map((item) => item.id), [
+    'monthly-life-004', 'monthly-life-003', 'monthly-life-002', 'monthly-life-001',
+  ])
+  assert.equal(newMonthlyEpisodeId(monthlyCatalog.episodes, Date.parse('2026-12-06T00:00:00Z')), 'monthly-life-004')
+  assert.equal(newMonthlyEpisodeId(monthlyCatalog.episodes, Date.parse('2027-01-04T23:59:59Z')), 'monthly-life-004')
+  assert.equal(newMonthlyEpisodeId(monthlyCatalog.episodes, Date.parse('2027-01-05T00:00:00Z')), undefined)
+  assert.equal(monthlyCatalog.tracks.get('story-monthly-life-002-recording:en')!.sha256,
+    '6d881fbbbe5640c8964df90dcdb9401396aeb9ee8016eb22dd46ebf0d85cf876')
+  assert.equal(monthlyCatalog.tracks.get('story-monthly-life-002-recording:ur')!.sha256,
+    '9808d4f8f7c1c9dedfb0ca66fc08b9c92a6c4c9771ba7bfeebc27bfc64acd915')
+  assert.equal(monthlyCatalog.tracks.get('story-monthly-life-003-recording:en')!.sha256,
+    '4b8c3abd9b180d8a0bdb55175ac9eeafbcfb17c667afb0cafafff98fff871ce8')
+  assert.equal(monthlyCatalog.tracks.get('story-monthly-life-003-recording:ur')!.sha256,
+    '95b403901847b813034deb961e1349dbd830aae4a6a898223b7ce59990bf89b0')
+  assert.equal(monthlyCatalog.tracks.get('story-monthly-life-004-recording:en')!.sha256,
+    'fe0ff2f1a0a0ca2ce69246ee7ef7a2035edf2f59efc7a188746b08780cdbc90c')
+  assert.equal(monthlyCatalog.tracks.get('story-monthly-life-004-recording:ur')!.sha256,
+    '2aa194fbfed20614f96b083003fb3289ad046f6de800978004e9849fcac6c1b0')
+  for (const id of ['monthly-life-003', 'monthly-life-004']) {
+    const episode = monthlyCatalog.episodes.find((item) => item.id === id)!
+    const chapter = episode.chapters[0]
+    assert.equal(chapter.sections!.en.length, 10)
+    assert.equal(chapter.sections!.ur.length, 10)
+    assert.equal(episode.editionLabels!.en.en, 'English · full edition')
+    assert.equal(episode.editionLabels!.ur.en, 'Urdu · full edition')
+    for (const language of ['en', 'ur'] as const) {
+      const track = monthlyCatalog.tracks.get(`${chapter.id}:${language}`)!
+      assert.ok(track.durationSeconds >= 840 && track.durationSeconds <= 960, `${id}:${language} duration`)
+      assert.ok(chapter.sections![language].every((section) => section.startSeconds < track.durationSeconds))
+    }
+    const framing = episode.sources.filter((source) => new URL(source.url).origin === 'https://www.britannica.com')
+    assert.ok(framing.length >= 1 && framing.every((source) => source.reference.includes('not a graded hadith')))
+    assert.ok(episode.sources.filter((source) => new URL(source.url).origin !== 'https://www.britannica.com')
+      .every((source) => ['https://sunnah.com', 'https://quran.com'].includes(new URL(source.url).origin)))
+  }
 })

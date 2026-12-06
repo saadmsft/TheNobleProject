@@ -44,6 +44,10 @@ export const monthlyEpisodeSchema = z.object({
 })
 export type MonthlyEpisode = z.infer<typeof monthlyEpisodeSchema>
 
+function compareLatest(a: Pick<MonthlyEpisode, 'id' | 'publishedOn'>, b: Pick<MonthlyEpisode, 'id' | 'publishedOn'>) {
+  return b.publishedOn.localeCompare(a.publishedOn) || b.id.localeCompare(a.id)
+}
+
 export function createMonthlyCatalog(series: unknown, audio: unknown) {
   const parsed = z.object({ version: z.literal(1), episodes: z.array(monthlyEpisodeSchema) }).strict().parse(series)
   const manifest = monthlyAudioManifestSchema.parse(audio)
@@ -64,7 +68,7 @@ export function createMonthlyCatalog(series: unknown, audio: unknown) {
       }
     }
   }
-  return { episodes: [...parsed.episodes].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn)), chapters, manifest, tracks }
+  return { episodes: [...parsed.episodes].sort(compareLatest), chapters, manifest, tracks }
 }
 
 export const monthlyCatalog = createMonthlyCatalog(rawSeries, rawAudio)
@@ -72,7 +76,7 @@ export const monthlyEpisodes = monthlyCatalog.episodes
 export const monthlyChapters = monthlyCatalog.chapters
 
 export function newMonthlyEpisodeId(episodes: readonly Pick<MonthlyEpisode, 'id' | 'publishedOn'>[], now = Date.now()) {
-  const latest = [...episodes].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn))[0]
+  const latest = [...episodes].sort(compareLatest)[0]
   if (!latest) return undefined
   const published = Date.parse(`${latest.publishedOn}T00:00:00Z`)
   return now >= published && now < published + 30 * 24 * 60 * 60 * 1000 ? latest.id : undefined

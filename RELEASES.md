@@ -533,6 +533,39 @@ Registration is with GoDaddy using its existing DomainControl nameservers.
 The user elected to add the DNS records personally; the assistant configures
 the application and GitHub Pages, then checks DNS and HTTPS readiness.
 
+## Release 2.7: Third and fourth monthly episodes
+
+The user explicitly approved generating and publishing Episodes 3 and 4 on
+6 December 2026 under a combined non-recurring US$50 before-tax Azure budget
+(actual estimated spend US$5.61 across synthesis and independent Whisper
+verification, recorded in the private shared ledger alongside the reconciled
+Episode 2 historical reservation summary).
+
+Publish Episode 3, **"Growing Up: Work, Responsibility and Trust"**
+(`monthly-life-003`): complete English at 914.616 seconds (15:15) and complete
+Urdu at 842.976 seconds (14:03), ten sections each. Publish Episode 4,
+**"Khadijah and the Household Before Revelation"** (`monthly-life-004`):
+complete English at 851.016 seconds (14:11) and complete Urdu at 949.560
+seconds (15:50), ten sections each. All four recordings fall inside the 14–16
+minute planning target without padding, stretching or re-encoding, and all 108
+segments matched their approved provider transcripts on the first pass.
+
+Both episodes preserve explicit source boundaries: canonical hadith from
+Sunnah.com (including differing scholarly gradings and transmitter variants),
+Qur'anic context from Quran.com, and clearly labelled historical framing from
+Encyclopaedia Britannica (not graded hadith). All citations fit the existing
+reviewed allowlist.
+
+Same-day monthly ordering now breaks ties deterministically by episode ID so
+Episode 4 leads the archive and carries the 30-day NEW / نیا badge (6 December
+2026 through 4 January 2027 UTC). Episodes 1 and 2 and Thoughts & Topics 01
+remain completely unaltered; their audio SHA-256 identities are asserted by the
+test suite.
+
+No additional synthesis, model deployment or recurring spending authorization
+is created beyond this approved release; Episode 5 (*The First Revelation*)
+remains next in the roadmap.
+
 ## Release 2.6: Second monthly episode
 
 The user explicitly approved publishing Episode 2 on 21 September 2026, after
